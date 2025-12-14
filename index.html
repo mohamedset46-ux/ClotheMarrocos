@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>متجر إلكتروني</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+  direction: rtl;
+}
+header {
+  background: black;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+nav button {
+  margin: 5px;
+  padding: 8px 12px;
+}
+section {
+  padding: 20px;
+}
+.product {
+  background: white;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 6px;
+}
+button {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+input {
+  padding: 8px;
+  margin: 5px;
+}
+.hidden {
+  display: none;
+}
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🛍️ متجري</h1>
+  <nav>
+    <button onclick="show('shop')">المتجر</button>
+    <button onclick="show('cart')">السلة</button>
+    <button onclick="show('adminLogin')">Admin</button>
+  </nav>
+</header>
+
+<!-- المتجر -->
+<section id="shop">
+  <h2>المنتجات</h2>
+
+  <div class="product">
+    <h3>عطر فاخر</h3>
+    <p>السعر: 70</p>
+    <button onclick="addToCart('عطر فاخر')">أضف للسلة</button>
+  </div>
+
+  <div class="product">
+    <h3>قميص عصري</h3>
+    <p>السعر: 120</p>
+    <button onclick="addToCart('قميص عصري')">أضف للسلة</button>
+  </div>
+
+  <div class="product">
+    <h3>حذاء رياضي</h3>
+    <p>السعر: 200</p>
+    <button onclick="addToCart('حذاء رياضي')">أضف للسلة</button>
+  </div>
+</section>
+
+<!-- السلة -->
+<section id="cart" class="hidden">
+  <h2>🛒 سلة المشتريات</h2>
+  <ul id="cartItems"></ul>
+</section>
+
+<!-- تسجيل دخول الأدمن -->
+<section id="adminLogin" class="hidden">
+  <h2>🔐 دخول الأدمن</h2>
+  <input id="adminUser" placeholder="اسم المستخدم">
+  <input id="adminPass" type="password" placeholder="كلمة السر">
+  <button onclick="login()">دخول</button>
+  <p id="loginError"></p>
+</section>
+
+<!-- لوحة الأدمن -->
+<section id="adminPanel" class="hidden">
+  <h2>⚙️ لوحة تحكم الأدمن</h2>
+  <p>مرحبًا medsba3</p>
+  <button onclick="alert('إضافة منتج')">➕ إضافة منتج</button>
+  <button onclick="alert('تعديل منتج')">✏️ تعديل منتج</button>
+  <button onclick="alert('حذف منتج')">❌ حذف منتج</button>
+</section>
+
+<footer>
+  <p>© جميع الحقوق محفوظة</p>
+  <p>📧 اتصل بنا: mohamedset46@gmail.com</p>
+</footer>
+
+<script>
+let cart = [];
+
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function addToCart(item) {
+  cart.push(item);
+  alert('تمت الإضافة للسلة');
+  renderCart();
+}
+
+function renderCart() {
+  const ul = document.getElementById('cartItems');
+  ul.innerHTML = '';
+  cart.forEach(i => {
+    const li = document.createElement('li');
+    li.textContent = i;
+    ul.appendChild(li);
+  });
+}
+
+function login() {
+  const u = document.getElementById('adminUser').value;
+  const p = document.getElementById('adminPass').value;
+
+  if (u === 'medsba3' && p === 'lwalida90') {
+    show('adminPanel');
+  } else {
+    document.getElementById('loginError').innerText = 'بيانات غير صحيحة';
+  }
+}
+</script>
+
+</body>
+</html>
